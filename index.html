@@ -4,6 +4,8 @@
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
   <title>Portfolio</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link href="https://fonts.googleapis.com/css2?family=DotGothic16&display=swap" rel="stylesheet">
   <style>
     * {
       box-sizing: border-box;
@@ -823,11 +825,65 @@ footer { z-index: 0; }
   .card { transition: none; }
   .section-title:hover .emoji, .topnav a:hover .emoji { animation: none; }
 }
+/* ===== パターン選択：ブロック×ココア（mywebsite2パターン） ===== */
+.pattern-switch{display:flex;gap:10px;justify-content:center;align-items:center;flex-wrap:wrap;margin-top:26px;}
+.pattern-switch .ps-label{font-size:.9rem;opacity:.75;}
+.pattern-switch button{font:inherit;font-size:.95rem;cursor:pointer;padding:9px 18px;border-radius:999px;
+  border:2px solid rgba(255,255,255,.35);background:transparent;color:#fff;transition:.2s;}
+.pattern-switch button.active{background:#fff;color:#151515;font-weight:700;}
+body.pattern-block .pattern-switch button{border-radius:0;border:3px solid #02081c;box-shadow:3px 3px 0 #02081c;
+  background:#0d2b66;color:#a9ccff;font-family:"DotGothic16",sans-serif;}
+body.pattern-block .pattern-switch button.active{background:#ffd94d;color:#04102e;}
+body.pattern-block{background:radial-gradient(#123a8a 1.5px, transparent 1.6px) 0 0/22px 22px, linear-gradient(180deg,#0a1e4a,#04102e 75%);color:#eaf2ff;}
+body.pattern-block .hero{background:transparent;box-shadow:none;}
+body.pattern-block .hero h1{font-family:"DotGothic16",sans-serif;letter-spacing:.04em;color:#fff;
+  text-shadow:4px 4px 0 #123a8a, 8px 8px 0 #02081c;}
+body.pattern-block .topnav-wrap{background:#04102e;border-bottom:3px solid #02081c;box-shadow:none;}
+body.pattern-block .topnav a{color:#a9ccff;font-family:"DotGothic16",sans-serif;}
+body.pattern-block .topnav a:hover{color:#fff;}
+body.pattern-block .section-title{font-family:"DotGothic16",sans-serif;color:#fff;letter-spacing:.03em;text-shadow:3px 3px 0 #02081c;}
+body.pattern-block .section-title .emoji{display:none;}
+body.pattern-block .section-line{background:#4da3ff;border-radius:0;height:5px;}
+body.pattern-block .card{background:#0d2b66;border:3px solid #02081c;border-radius:0;
+  box-shadow:6px 6px 0 #02081c;color:#eaf2ff;}
+body.pattern-block .card h3{color:#fff;font-family:"DotGothic16",sans-serif;letter-spacing:.03em;}
+body.pattern-block .card p, body.pattern-block .about-text, body.pattern-block .work-desc{color:#a9ccff;}
+body.pattern-block .stack{color:#ffd94d;font-family:"DotGothic16",sans-serif;}
+body.pattern-block .skill-card ul{color:#a9ccff;}
+body.pattern-block .pill-btn{border-radius:0;border:3px solid #02081c;box-shadow:3px 3px 0 #02081c;
+  background:#ffd94d;color:#04102e;font-family:"DotGothic16",sans-serif;min-width:0;}
+body.pattern-block .pill-btn.gray{background:#a9ccff;color:#04102e;}
+body.pattern-block .pill-btn:hover{transform:translate(-2px,-2px);box-shadow:5px 5px 0 #02081c;background:#ffd94d;}
+body.pattern-block footer{background:#02081c;color:#a9ccff;font-family:"DotGothic16",sans-serif;}
+body.pattern-block .work-icon{border:3px solid #02081c;border-radius:0;}
+/* block pattern only: walking cocoa + BGM */
+#blockMascot{display:none;}
+body.pattern-block #blockMascot{display:block;position:fixed;bottom:8px;left:32px;width:86px;z-index:50;cursor:pointer;user-select:none;-webkit-user-select:none;}
+#blockMascotInner{transition:transform .18s;}
+#blockMascot.facing-left #blockMascotInner{transform:scaleX(-1);}
+#blockMascot img{display:block;width:100%;pointer-events:none;filter:drop-shadow(3px 4px 3px rgba(2,8,28,.5));}
+#blockMascot.walking #blockMascotBody{animation:pbob .34s infinite alternate ease-in-out;transform-origin:50% 100%;}
+@keyframes pbob{from{transform:translateY(0) rotate(-1.6deg)}to{transform:translateY(-6px) rotate(1.6deg)}}
+#blockBubble{position:absolute;left:50%;bottom:calc(100% + 8px);transform:translateX(-50%);width:max-content;max-width:210px;
+  background:#f4f8ff;color:#04102e;border:3px solid #02081c;box-shadow:4px 4px 0 #02081c;padding:8px 11px;
+  font-size:.85rem;line-height:1.5;text-align:center;opacity:0;pointer-events:none;transition:opacity .2s;}
+#blockBubble.show{opacity:1;}
+#blockBgm{display:none;}
+body.pattern-block #blockBgm{display:block;position:fixed;right:16px;top:14px;z-index:60;cursor:pointer;
+  font-family:"DotGothic16",sans-serif;font-size:.95rem;background:#0d2b66;color:#a9ccff;
+  border:3px solid #02081c;box-shadow:4px 4px 0 #02081c;padding:8px 14px;}
+body.pattern-block #blockBgm.on{background:#ffd94d;color:#04102e;}
+@media (max-width:640px){ body.pattern-block #blockMascot{width:68px;} }
 </style>
 </head>
 <body>
   <header class="hero">
     <h1>Portfolio</h1>
+    <div class="pattern-switch" role="group" aria-label="デザインパターン選択">
+      <span class="ps-label">デザイン：</span>
+      <button type="button" id="psDefault" class="active">いつもの</button>
+      <button type="button" id="psBlock">ブロック×ココア</button>
+    </div>
   </header>
 
   <div class="topnav-wrap">
@@ -953,6 +1009,23 @@ footer { z-index: 0; }
             </a>
           </div>
         </article>
+
+        <article class="card work-card">
+          <div class="work-body">
+            <h3>ココア案内所（mywebsite2）</h3>
+            <p class="work-desc">
+              ココアが案内役を務める、ドット／ブロック調のもうひとつのポートフォリオ。
+濃いめの青を基調に、ファミコン風BGMや画面の下を歩くココアの演出を入れています。
+このページでも「ブロック×ココア」パターンとして選択できます。
+            </p>
+          </div>
+          <div class="work-meta">
+            <span class="stack">HTML / CSS / JavaScript</span>
+            <a class="pill-btn" href="https://mywebsite2-92eq.onrender.com" target="_blank" rel="noopener noreferrer">
+              Live Demo
+            </a>
+          </div>
+        </article>
       </div>
     </section>
 
@@ -1024,6 +1097,108 @@ footer { z-index: 0; }
   </footer>
 
   <button id="backToTop" type="button" aria-label="トップへ戻る">↑</button>
+
+  <button id="blockBgm" type="button" aria-pressed="false">♪ BGM: OFF</button>
+  <div id="blockMascot" class="walking" role="button" aria-label="ココア" title="タップでひとこと">
+    <div id="blockBubble"></div>
+    <div id="blockMascotInner"><div id="blockMascotBody">
+      <img src="https://raw.githubusercontent.com/Arbeit2025/cocoweb/main/cocoa.png" alt="ココア">
+    </div></div>
+  </div>
+  <script>
+    (function () {
+      // ===== pattern switch =====
+      var btnD = document.getElementById('psDefault');
+      var btnB = document.getElementById('psBlock');
+      function applyPattern(block) {
+        document.body.classList.toggle('pattern-block', block);
+        btnD.classList.toggle('active', !block);
+        btnB.classList.toggle('active', block);
+        try { localStorage.setItem('mw-pattern', block ? 'block' : 'default'); } catch (e) {}
+        if (!block) { setBgm(false); }
+      }
+      btnD.addEventListener('click', function () { applyPattern(false); });
+      btnB.addEventListener('click', function () { applyPattern(true); say('ブロック×ココア パターンだよ！'); });
+      var saved = null;
+      try { saved = localStorage.getItem('mw-pattern'); } catch (e) {}
+      if (saved === 'block') { applyPattern(true); }
+
+      // ===== walking cocoa (block pattern only) =====
+      var mascot = document.getElementById('blockMascot');
+      var bubble = document.getElementById('blockBubble');
+      var lines = [
+        'わたしが案内役のココアだよ。',
+        '作品は Works に7件あるよ。',
+        'BGMは右上のボタンからどうぞ♪',
+        '下まで見てくれてありがとう。',
+        '気になる作品があったら、ボタンから開いてみてね。'
+      ];
+      var last = -1, timer = null;
+      function say(t) {
+        bubble.textContent = t; bubble.classList.add('show');
+        clearTimeout(timer); timer = setTimeout(function () { bubble.classList.remove('show'); }, 3600);
+      }
+      function randomLine() {
+        var i; do { i = Math.floor(Math.random() * lines.length); } while (lines.length > 1 && i === last);
+        last = i; return lines[i];
+      }
+      mascot.addEventListener('click', function () { say(randomLine()); });
+      var x = 32, dir = 1, speed = 42, lastTs = null;
+      function step(ts) {
+        if (lastTs === null) lastTs = ts;
+        var dt = Math.min((ts - lastTs) / 1000, .05); lastTs = ts;
+        if (document.body.classList.contains('pattern-block')) {
+          x += dir * speed * dt;
+          var maxX = window.innerWidth - mascot.clientWidth - 8;
+          if (x >= maxX) { x = maxX; dir = -1; }
+          if (x <= 8) { x = 8; dir = 1; }
+          mascot.style.left = x + 'px';
+          mascot.classList.toggle('facing-left', dir < 0);
+        }
+        requestAnimationFrame(step);
+      }
+      requestAnimationFrame(step);
+
+      // ===== famicom-style BGM (block pattern only) =====
+      var bgmBtn = document.getElementById('blockBgm');
+      var actx = null, bgmOn = false, bgmTimer = null, stepIdx = 0;
+      var LEAD = [523,659,784,659, 587,784,880,784, 523,659,784,1047, 880,784,659,587,
+                  523,659,784,659, 587,659,698,659, 784,880,784,659, 587,523,0,0];
+      var BASS = [131,0,196,0, 147,0,220,0, 131,0,196,0, 165,0,196,0,
+                  131,0,196,0, 147,0,220,0, 131,0,196,0, 98,0,131,0];
+      function tone(freq, t0, dur, type, vol) {
+        if (!freq) return;
+        var o = actx.createOscillator(), g = actx.createGain();
+        o.type = type; o.frequency.value = freq;
+        g.gain.setValueAtTime(vol, t0);
+        g.gain.exponentialRampToValueAtTime(.001, t0 + dur);
+        o.connect(g); g.connect(actx.destination);
+        o.start(t0); o.stop(t0 + dur);
+      }
+      function playStep() {
+        var t0 = actx.currentTime + .02;
+        var i = stepIdx % LEAD.length;
+        tone(LEAD[i], t0, .19, 'square', .045);
+        tone(BASS[i], t0, .19, 'triangle', .07);
+        stepIdx++;
+      }
+      function setBgm(on) {
+        bgmOn = on;
+        bgmBtn.classList.toggle('on', on);
+        bgmBtn.setAttribute('aria-pressed', on ? 'true' : 'false');
+        bgmBtn.textContent = '♪ BGM: ' + (on ? 'ON' : 'OFF');
+        if (on) {
+          if (!actx) actx = new (window.AudioContext || window.webkitAudioContext)();
+          if (actx.state === 'suspended') actx.resume();
+          stepIdx = 0; playStep();
+          bgmTimer = setInterval(playStep, 210);
+        } else {
+          clearInterval(bgmTimer); bgmTimer = null;
+        }
+      }
+      bgmBtn.addEventListener('click', function () { setBgm(!bgmOn); });
+    })();
+  </script>
   <script>
     (function () {
       var btn = document.getElementById('backToTop');
