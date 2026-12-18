@@ -880,9 +880,9 @@ body.pattern-block #blockBgm.on{background:#ffd94d;color:#04102e;}
   <header class="hero">
     <h1>Portfolio</h1>
     <div class="pattern-switch" role="group" aria-label="デザインパターン選択">
-      <span class="ps-label">デザイン：</span>
-      <button type="button" id="psDefault" class="active">いつもの</button>
-      <button type="button" id="psBlock">ブロック×ココア</button>
+      <span class="ps-label">Design:</span>
+      <button type="button" id="psDefault" class="active">sea</button>
+      <button type="button" id="psBlock">game</button>
     </div>
   </header>
 
@@ -1012,11 +1012,10 @@ body.pattern-block #blockBgm.on{background:#ffd94d;color:#04102e;}
 
         <article class="card work-card">
           <div class="work-body">
-            <h3>ココア案内所（mywebsite2）</h3>
+            <h3>ココア案内所</h3>
             <p class="work-desc">
               ココアが案内役を務める、ドット／ブロック調のもうひとつのポートフォリオ。
-濃いめの青を基調に、ファミコン風BGMや画面の下を歩くココアの演出を入れています。
-このページでも「ブロック×ココア」パターンとして選択できます。
+ファミコン風BGMや歩くココアの演出入りで、このページでも「game」パターンとして選択できます。
             </p>
           </div>
           <div class="work-meta">
@@ -1118,7 +1117,7 @@ body.pattern-block #blockBgm.on{background:#ffd94d;color:#04102e;}
         if (!block) { setBgm(false); }
       }
       btnD.addEventListener('click', function () { applyPattern(false); });
-      btnB.addEventListener('click', function () { applyPattern(true); say('ブロック×ココア パターンだよ！'); });
+      btnB.addEventListener('click', function () { applyPattern(true); say('game パターンだよ！'); });
       var saved = null;
       try { saved = localStorage.getItem('mw-pattern'); } catch (e) {}
       if (saved === 'block') { applyPattern(true); }
